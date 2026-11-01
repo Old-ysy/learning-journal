@@ -39,6 +39,49 @@
 
 **输入框字号必须 ≥16px**：iOS Safari 在输入框字号小于 16px 时一聚焦就放大整页，且不会自己缩回去。手机宽度下 `.add-input` / `.todo-input` / `.plan-add-input` 等一律顶到 16px。
 
+### v1.8.0：安卓安装包（不是网页，是真 APK）
+
+`android/` 下是一个最小原生工程：一个 Activity 套 WebView，网页资源整套塞进
+`assets/www`。**业务代码一行没改**，靠 `USE_CLOUD = (protocol === 'https:')`
+这个既有判断天然落到本地分支。
+
+| 文件 | 作用 |
+|---|---|
+| `android/app/AndroidManifest.xml` | 包名 `com.oldysy.daily`，minSdk 21 / targetSdk 34 |
+| `android/app/src/.../MainActivity.java` | WebView 配置、状态栏着色、返回键、刘海屏 |
+| `android/app/src/.../JsBridge.java` | 页面 ↔ 原生唯一通道（导出） |
+| `android/app/src/.../ShareTask.java` | 主线程里拉起系统分享面板 |
+| `android/build-apk.sh` | 一键出包，产物 `android/dist/daily-checkin.apk` |
+| `android/daily-release.keystore` | 自签名证书，**丢了就装不上更新包**（必须同一个签名） |
+
+**为什么不用 Gradle**：`maven.google.com` 在这个网络下不通，AGP / androidx 拉不下来。
+改用 SDK 自带工具链手工串：
+
+```
+aapt2 compile --dir res -o res.zip
+aapt2 link ...              # 生成含 resources.arsc 的骨架 apk
+javac --release 11 -classpath android.jar
+d8 --lib android.jar --min-api 21
+python 重新封装 assets + classes.dex
+zipalign -f -p 4
+apksigner sign
+```
+
+**两个必须记住的坑**
+
+1. **不能用 `aapt2 link -A` 打包 assets**。Windows 上它写给 zip 的 local header 是反斜杠
+   （`assets\www\app.js`），中央目录却是正斜杠，`zipalign` 直接报 `header mismatch`，
+   装到设备上会失败。正确做法是链接完再用 zipfile 按 `/` 手动封装。
+2. **d8 吃不下 javac 生成的内部类**。`build-tools 34` 自带的 R8 8.2 遇到
+   `NestMembers` / `EnclosingMethod` 属性会抛 `NullPointerException: String.length()`。
+   解法是把 `JsBridge` / `ShareTask` 写成**独立顶层类**，别用内部类或匿名 Runnable。
+
+**版本对应关系**：`AndroidManifest.xml` 的 `versionName`、`build-apk.sh` 的
+`VERSION_NAME`、`index.html` 的 `#app-version` 三处必须一致，否则用户报版本号时对不上。
+
+**更新方式**：改了网页只是线上变了，App 里的 HTML 是打包快照。要让 App 跟上得重新跑
+`build-apk.sh` 再覆盖安装——数据在 App 私有目录，覆盖安装不丢（已实测）。
+
 ### 什么时候会推翻这个选型
 
 - Day 23 接入真实后端时，存储层换掉（localStorage → API + 数据库）

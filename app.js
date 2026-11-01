@@ -2216,11 +2216,24 @@ function exportData() {
     plan: state.plan,
     planLog: state.dailyLog,
   };
-  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var json = JSON.stringify(payload, null, 2);
+  var filename = 'habits-export-' + todayStr() + '.json';
+
+  // v1.8.0：装成 App 之后这条路径必须换。
+  // WebView 里点 <a download> 用的是浏览器那套下载器，App 里根本没接上，
+  // 表现就是「点了什么都没发生」。改走原生分享面板，用户发给文件传输助手
+  // 或者自己的邮箱都行，比落到手机存储里更好找。
+  if (window.DailyApp && typeof window.DailyApp.shareExport === 'function') {
+    window.DailyApp.shareExport(filename, json);
+    showHint('备份已生成，选一个地方发出去');
+    return;
+  }
+
+  var blob = new Blob([json], { type: 'application/json' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
-  a.download = 'habits-export-' + todayStr() + '.json';
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

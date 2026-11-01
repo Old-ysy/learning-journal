@@ -51,3 +51,8 @@ out/
 # 助手的记忆文件、测试脚本、中间产物，都属于本地工作环境，不进仓库。
 # 防的是这类事故：某次 git add . 一把梭，把 .workbuddy/ 整套推到公开仓库。
 .workbuddy/
+# ---------- 安卓安装包 ----------
+# build/ 是编译中间产物，assets/www 是构建脚本从项目根拷进去的副本，
+# 都不该进仓库（clone 下来跑一次 build-apk.sh 就都回来了）。
+android/build/
+android/app/assets/www/
