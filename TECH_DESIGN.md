@@ -24,6 +24,21 @@
 2. **无依赖 = 永不掉链子**。不引 CDN、不需要 node_modules，双击文件就能跑，部署到任何静态托管零配置。30 天学习周期里，出问题的环节越少越好。
 3. **教学价值最大化**。先手写 DOM 操作、事件、localStorage 序列化，Day 23 换真数据库时才知道框架和后端到底帮你解决了什么——先吃苦再享福，比反过来强。
 
+### v1.7.0：当 App 用（PWA，但不做 Service Worker）
+
+页面按手机的形态重排：固定顶栏 + 底部 tab 栏 + 安全区适配，加到主屏幕后没有地址栏。
+
+| 加了什么 | 落在哪 |
+|---|---|
+| Web App Manifest（standalone、主题色、图标） | `manifest.json` |
+| 图标 180 / 192 / 512 | `icon-*.png`（`.workbuddy/tmp/make-icons.py` 用标准库画的，不引图形库） |
+| `theme-color` / `apple-mobile-web-app-*` | `index.html` 的 `<head>` |
+| `env(safe-area-inset-*)` 适配刘海和手势条 | `style.css` `.app` / `.app-bar` / `.view-tabs` |
+
+**故意不加 Service Worker**：sw 一旦把旧版本缓存住，就会出现「本地改了、线上也传了、用户还是看到老页面」——Day 25 已经吃过一次这个亏（线上跑的还是 Day 20 的代码）。不加 sw 的代价是不能离线打开，换来的是每次打开都是最新版本。对这个工具来说，版本新鲜比离线可用重要。
+
+**输入框字号必须 ≥16px**：iOS Safari 在输入框字号小于 16px 时一聚焦就放大整页，且不会自己缩回去。手机宽度下 `.add-input` / `.todo-input` / `.plan-add-input` 等一律顶到 16px。
+
 ### 什么时候会推翻这个选型
 
 - Day 23 接入真实后端时，存储层换掉（localStorage → API + 数据库）

@@ -151,38 +151,116 @@
   box-sizing: border-box;
 }
 
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
+  /* 100dvh：手机地址栏收起/展开时不跳 */
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--fg);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Microsoft YaHei", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* App 手感：别闪蓝块、别在顶部下拉时把整页拖着走 */
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  /* 去掉双击缩放的判断延迟，点一下立刻响应 */
+  touch-action: manipulation;
 }
 
+/* 宽度按手机来：桌面上也就是一条居中窄栏，不再是 640 的宽版网页 */
 .app {
-  max-width: 640px;
+  max-width: 480px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 3rem;
+  /* 底部留出 dock 的高度 + iPhone 手势条 */
+  padding: 0.6rem 1rem calc(4.6rem + env(safe-area-inset-bottom, 0px));
 }
 
-/* ---------- 头部 ---------- */
+/* ---------- 顶部条（App 的导航栏） ---------- */
 
-.app-header {
-  margin-bottom: 1.75rem;
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 1rem 0.6rem;
+  background: rgba(246, 247, 249, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-bar-main {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .app-title {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.15rem;
+  font-weight: 650;
   letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .app-date {
-  margin: 0.25rem 0 0;
+  margin: 0.05rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+}
+
+/* 返回按钮做成图标按钮，44px 起，手指点得中 */
+.app-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin-left: -0.35rem;
+  padding: 0;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.app-back:active {
+  background: var(--accent-soft);
+}
+
+/* display:inline-flex 会盖掉 [hidden] 的 display:none，必须显式兜回来 */
+.app-back[hidden] {
+  display: none;
+}
+
+.app-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* 右上角那个「列表 / 统计 / 习惯详情」：小徽章，不抢标题 */
+.crumb-current {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
 
 /* ---------- 添加表单 ---------- */
@@ -395,11 +473,12 @@ body {
 
 @media (max-width: 420px) {
   .app {
-    padding: 1.75rem 0.9rem 2.5rem;
+    /* 底部必须留着 dock 的位置，否则最后一条会被挡住 */
+    padding: 0.55rem 0.9rem calc(4.6rem + env(safe-area-inset-bottom, 0px));
   }
 
   .app-title {
-    font-size: 1.5rem;
+    font-size: 1.05rem;
   }
 
   .add-form {
@@ -450,54 +529,66 @@ a:focus-visible,
   border-radius: 4px;
 }
 
-/* ---------- Day 13：视图切换导航 ---------- */
+/* ---------- v1.7.0：底部 tab 栏（原来在顶部的视图切换） ---------- */
 
 .view-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
   display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0 0.5rem;
-  border-bottom: 1px solid var(--border);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-top: 1px solid var(--border);
 }
 
 .view-tab {
-  padding: 0.5rem 0.9rem;
-  font-size: 0.95rem;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  min-height: 50px;
+  padding: 0.15rem 0;
+  font-size: 0.68rem;
   color: var(--muted);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  border-radius: 12px;
+  transition: background 0.12s;
+}
+
+.view-tab:active {
+  background: var(--accent-soft);
 }
 
 .view-tab[aria-current="page"] {
   color: var(--accent);
-  border-bottom-color: var(--accent);
   font-weight: 600;
 }
 
-/* ---------- 面包屑（余力加练） ---------- */
-
-.crumbs {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.5rem 0 1rem;
-  font-size: 0.9rem;
-  color: var(--muted);
+.tab-icon {
+  width: 22px;
+  height: 22px;
 }
 
-.crumb-back {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--fg);
-  padding: 0.25rem 0.6rem;
-  font-size: 0.85rem;
-  border-radius: 4px;
-  cursor: pointer;
+.tab-label {
+  line-height: 1.1;
 }
 
-.crumb-current {
-  font-weight: 600;
-  color: var(--fg);
+/* 宽屏：dock 收成一条悬浮胶囊，不像贴满屏幕的网页 */
+@media (min-width: 560px) {
+  .view-tabs {
+    bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  }
 }
 
 /* ---------- 视图面板 ---------- */
@@ -1466,5 +1557,66 @@ a:focus-visible,
   .cet-range {
     width: 100%;
     text-align: right;
+  }
+}
+
+/* ============================================================
+   v1.7.0：手机端手感
+   ------------------------------------------------------------
+   这一节只做「设备适配」，不碰任何业务样式。
+   最要紧的一条：iOS Safari 在输入框字号 < 16px 时，一聚焦就把整页放大，
+   而且不会自己缩回去。所以手机宽度下所有输入类统一顶到 16px。
+   ============================================================ */
+
+@media (max-width: 560px) {
+  .add-input,
+  .todo-input,
+  .todo-date,
+  .filter-input,
+  .plan-add-input,
+  .editor-input,
+  .editor-select {
+    font-size: 16px;
+  }
+
+  /* App 里底部的说明区不该占太多空间 */
+  .app-footer {
+    margin-top: 1.75rem;
+    padding-top: 0.85rem;
+    font-size: 0.72rem;
+  }
+
+  .section-title {
+    margin: 1.35rem 0 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  /* 导出按钮的说明换个行，别贴着按钮挤成一团 */
+  .meta-row .export-hint {
+    display: block;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+  }
+}
+
+/* 手指点下去要有反馈，不然像点了张图 */
+@media (hover: none) {
+  .habit-item:active,
+  .todo-item:active,
+  .daily-item:active,
+  .phase-item:active {
+    background: var(--accent-soft);
+  }
+
+  .daily-item.is-done:active {
+    background: var(--done-bg);
+    border-color: var(--done);
+  }
+}
+
+/* 滚动到最底时别让 dock 盖住最后一行 */
+@supports (padding: max(0px)) {
+  .view-tabs {
+    padding-bottom: max(0.3rem, env(safe-area-inset-bottom));
   }
 }

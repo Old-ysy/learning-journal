@@ -2,29 +2,40 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日打卡 · 习惯追踪</title>
+  <!-- viewport-fit=cover：让页面铺到刘海屏边缘，安全区靠 env(safe-area-inset-*) 让 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>今日打卡</title>
+
+  <!-- v1.7.0：按 App 的方式打开（加到主屏幕后没有地址栏） -->
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="今日打卡" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-
-    <header class="app-header">
-      <h1 class="app-title">今日打卡 <span class="version-badge" id="app-version">v1.6.1</span></h1>
+  <!-- v1.7.0：顶部固定条（sticky）。返回按钮 + 当前视图，滚动时不跟着走 -->
+  <header class="app-bar">
+    <button type="button" class="app-back" id="crumb-back" hidden aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <div class="app-bar-main">
+      <h1 class="app-title">今日打卡 <span class="version-badge" id="app-version">v1.7.0</span></h1>
       <p class="app-date" id="today-date"></p>
-    </header>
+    </div>
+    <span class="crumb-current" id="crumb-current">列表</span>
+  </header>
 
-    <!-- Day 13：视图切换导航。三个 tab，靠 URL ?view=list|detail|stats 切换 -->
-    <nav class="view-tabs" id="view-tabs" aria-label="视图切换">
-      <a href="?view=list"  class="view-tab" data-view="list"  aria-current="page">列表</a>
-      <a href="?view=stats" class="view-tab" data-view="stats" aria-current="false">统计</a>
-    </nav>
-
-    <!-- 面包屑：当前视图 + 返回按钮（Day 13 余力加练） -->
-    <nav class="crumbs" id="crumbs" aria-label="位置导航">
-      <button type="button" class="crumb-back" id="crumb-back" hidden>← 返回</button>
-      <span class="crumb-current" id="crumb-current">列表</span>
-    </nav>
+  <main class="app">
 
     <!-- ========== list 视图 ========== -->
 
@@ -232,8 +243,28 @@
         <span class="export-hint">下载当前全部习惯、打卡记录与待办的备份文件</span>
       </p>
       <!-- Day 29：版本记录（详细历史见 CHANGELOG.md） -->
-      <p class="meta-row version-log" id="version-log">版本记录：v1.6.1 计划日期顺延 · v1.6.0 统计看清单 · v1.5.0 计划可编辑 · v1.4.0 自定义清单</p>
+      <p class="meta-row version-log" id="version-log">版本记录：v1.7.0 手机版 · v1.6.1 日期顺延 · v1.6.0 统计看清单 · v1.5.0 计划可编辑</p>
     </footer>
+
+    <!-- v1.7.0：底部 tab 栏（App 的 dock）。位置变了，id/class 和事件接线一律没动 -->
+    <nav class="view-tabs" id="view-tabs" aria-label="视图切换">
+      <a href="?view=list" class="view-tab" data-view="list" aria-current="page">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3 8-8" />
+          <path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+        </svg>
+        <span class="tab-label">打卡</span>
+      </a>
+      <a href="?view=stats" class="view-tab" data-view="stats" aria-current="false">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 20v-6M11 20V7M17 20v-9" />
+          <path d="M3 20h18" />
+        </svg>
+        <span class="tab-label">统计</span>
+      </a>
+    </nav>
   </main>
 
   <script src="plan.js"></script>
