@@ -1,15 +1,15 @@
 {
-  "versionCode": 22,
-  "versionName": "2.9.3",
-  "apkName": "xuanjiang-2.9.3.apk",
+  "versionCode": 23,
+  "versionName": "2.9.4",
+  "apkName": "xuanjiang-2.9.4.apk",
   "apkUrls": [
-    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.3.apk",
-    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.3.apk",
-    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.3.apk",
-    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.3.apk"
+    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
+    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
+    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
+    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.4.apk"
   ],
-  "sha256": "74e9efedc188c3ff19af461b12027b6894d8511a394064a760eef9883a8bbb2b",
-  "size": 1198448,
-  "notes": "1) 新增软件自动更新：启动自动检查新版本，一键下载并安装（以后不用手动传 APK）；2) 更新清单增加 GitHub API 源 + 多源并行取最大版本号，APK 按版本独立路径发布，避免 CDN 旧缓存；3) 数据档位 顶端排位 / 巅峰1350+，每早 08:45 自动 HTTP 更新。",
-  "publishedAt": "2027-01-02 09:30:00"
+  "sha256": "f97a3a65c84f24c459cec75561faed152a0b3314618bb58346ccbedf1182c10a",
+  "size": 1191360,
+  "notes": "1) 数据热更改可靠：多源并行取版本最高 + 新增 GitHub API 数据源（不再被单个 CDN 旧缓存卡住）；2) 关系仅用天元之弈（去掉三排与官网），胜率来自遥遥站；3) 每次只需点「检查数据更新」或打开 App 自动更新数据。",
+  "publishedAt": "2027-01-02 10:41:13"
 }
