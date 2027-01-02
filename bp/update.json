@@ -1,0 +1,15 @@
+{
+  "versionCode": 19,
+  "versionName": "2.9",
+  "apkName": "xuanjiang-latest.apk",
+  "apkUrls": [
+    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-latest.apk",
+    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-latest.apk",
+    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-latest.apk",
+    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-latest.apk"
+  ],
+  "sha256": "08e8a365490181b933419453b82f01c9a7049de7ab920a8aedbf0d662660a3cd",
+  "size": 1197608,
+  "notes": "1) 新增软件自动更新：启动时自动检查新版本，弹窗一键下载并调起安装（以后升级只需点确认，不用手动传 APK）；2) 数据档位切换：l 档为顶端排位、p 档为巅峰1350+，数据源改为遥遥数据站 HTTP 全量，不再需要模拟器；3) 修复自动识别空位误判与影识别（v2.7 优化包含在内）。",
+  "publishedAt": "2027-01-02 08:51:43"
+}
