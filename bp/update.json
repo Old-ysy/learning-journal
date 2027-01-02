@@ -1,15 +1,15 @@
 {
-  "versionCode": 25,
-  "versionName": "2.9.6",
-  "apkName": "xuanjiang-2.9.6.apk",
+  "versionCode": 26,
+  "versionName": "2.9.7",
+  "apkName": "xuanjiang-2.9.7.apk",
   "apkUrls": [
-    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
-    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
-    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
-    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.6.apk"
+    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.7.apk",
+    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.7.apk",
+    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.7.apk",
+    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.7.apk"
   ],
-  "sha256": "e90f182ec5408b643c8bee5b4459bf3bfe7cc1a8b236c2c03ba7970371aa3d75",
-  "size": 1258168,
-  "notes": "1) 接入天元避坑搭档(badDuo)与分路对位(laneCounter/laneCountered)；2) 用天元真实对局统计留出集标定参数并清理死键；3) 悬浮窗支持Ban位显示与手动标记，自动Ban识别待截图校准坐标。",
-  "publishedAt": "2027-01-02 11:35:00"
+  "sha256": "e92f231bba37cba9105270f5828f418dbec40e5e7cd4503b3536173752acc5d6",
+  "size": 1315351,
+  "notes": "移除全部手动选人/手动Ban功能，仅保留自动识别；按用户提供的BP截图标定左上角/右上角Ban位坐标并启用自动Ban识别与过滤。",
+  "publishedAt": "2027-01-02 11:49:20"
 }
