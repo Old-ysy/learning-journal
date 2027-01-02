@@ -1,15 +1,15 @@
 {
-  "versionCode": 24,
-  "versionName": "2.9.5",
-  "apkName": "xuanjiang-2.9.5.apk",
+  "versionCode": 25,
+  "versionName": "2.9.6",
+  "apkName": "xuanjiang-2.9.6.apk",
   "apkUrls": [
-    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
-    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
-    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
-    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.5.apk"
+    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
+    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
+    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.6.apk",
+    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.6.apk"
   ],
-  "sha256": "d36f1c5c179393e7f32662e4d0120d57c0bfdb328279e12e4e4e4bad3bcfedf6",
-  "size": 1252677,
-  "notes": "1) 克制/被克制/双排查询页改为双向合并取大，补齐天元单边缺失（新增5条被克记录）；2) 推荐中次分路改档阈值与数据端对齐；3) 推荐继续综合英雄强度/胜率、克制、被克制、双排搭档与次分路折扣。",
-  "publishedAt": "2027-01-02 11:13:23"
+  "sha256": "e90f182ec5408b643c8bee5b4459bf3bfe7cc1a8b236c2c03ba7970371aa3d75",
+  "size": 1258168,
+  "notes": "1) 接入天元避坑搭档(badDuo)与分路对位(laneCounter/laneCountered)；2) 用天元真实对局统计留出集标定参数并清理死键；3) 悬浮窗支持Ban位显示与手动标记，自动Ban识别待截图校准坐标。",
+  "publishedAt": "2027-01-02 11:35:00"
 }
