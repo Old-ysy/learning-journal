@@ -1,6 +1,6 @@
 {
   "versionCode": 20,
-  "versionName": "2.9.1-test",
+  "versionName": "2.9.1",
   "apkName": "xuanjiang-latest.apk",
   "apkUrls": [
     "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-latest.apk",
@@ -8,8 +8,8 @@
     "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-latest.apk",
     "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-latest.apk"
   ],
-  "sha256": "08e8a365490181b933419453b82f01c9a7049de7ab920a8aedbf0d662660a3cd",
-  "size": 1197608,
-  "notes": "【测试】验证自动更新下载与安装流程，安装后版本仍为 2.9。",
-  "publishedAt": "2027-01-02 08:51:43"
+  "sha256": "9f87c781783dcbd2159025995f75d2de0267732a785b119c1aab4e7f1cbf8983",
+  "size": 1197596,
+  "notes": "1) 新增软件自动更新：启动时自动检查新版本，弹窗一键下载安装（以后升级不用再传 APK）；2) 更新源改为多节点取最新版本号，避免 CDN 缓存滞后；3) 数据档位为顶端排位 / 巅峰1350+，数据每早 08:45 自动纯 HTTP 更新。",
+  "publishedAt": "2027-01-02 09:01:07"
 }
