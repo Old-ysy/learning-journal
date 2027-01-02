@@ -1,15 +1,15 @@
 {
-  "versionCode": 23,
-  "versionName": "2.9.4",
-  "apkName": "xuanjiang-2.9.4.apk",
+  "versionCode": 24,
+  "versionName": "2.9.5",
+  "apkName": "xuanjiang-2.9.5.apk",
   "apkUrls": [
-    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
-    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
-    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.4.apk",
-    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.4.apk"
+    "https://fastly.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
+    "https://gcore.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
+    "https://cdn.jsdelivr.net/gh/Old-ysy/learning-journal@main/bp/apk/xuanjiang-2.9.5.apk",
+    "https://raw.githubusercontent.com/Old-ysy/learning-journal/main/bp/apk/xuanjiang-2.9.5.apk"
   ],
-  "sha256": "f97a3a65c84f24c459cec75561faed152a0b3314618bb58346ccbedf1182c10a",
-  "size": 1191360,
-  "notes": "1) 数据热更改可靠：多源并行取版本最高 + 新增 GitHub API 数据源（不再被单个 CDN 旧缓存卡住）；2) 关系仅用天元之弈（去掉三排与官网），胜率来自遥遥站；3) 每次只需点「检查数据更新」或打开 App 自动更新数据。",
-  "publishedAt": "2027-01-02 10:41:13"
+  "sha256": "d36f1c5c179393e7f32662e4d0120d57c0bfdb328279e12e4e4e4bad3bcfedf6",
+  "size": 1252677,
+  "notes": "1) 克制/被克制/双排查询页改为双向合并取大，补齐天元单边缺失（新增5条被克记录）；2) 推荐中次分路改档阈值与数据端对齐；3) 推荐继续综合英雄强度/胜率、克制、被克制、双排搭档与次分路折扣。",
+  "publishedAt": "2027-01-02 11:13:23"
 }
